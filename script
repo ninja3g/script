@@ -1,0 +1,93 @@
+-- Serviços
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+-- GUI Principal
+local gui = Instance.new("ScreenGui", LocalPlayer:WaitForChild("PlayerGui"))
+gui.Name = "4829173056"
+gui.ResetOnSpawn = false
+
+-- Janela
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0, 500, 0, 400)
+main.Position = UDim2.new(0.5, -250, 0.5, -200)
+main.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+main.Active = true
+main.Draggable = true
+Instance.new("UICorner", main)
+
+-- Título
+local title = Instance.new("TextLabel", main)
+title.Size = UDim2.new(1, -60, 0, 40)
+title.Position = UDim2.new(0, 10, 0, 0)
+title.Text = "Scripts"
+title.Font = Enum.Font.SourceSansBold
+title.TextSize = 24
+title.TextColor3 = Color3.new(1, 1, 1)
+title.BackgroundTransparency = 1
+
+-- Botão Fechar
+local close = Instance.new("TextButton", main)
+close.Size = UDim2.new(0, 30, 0, 30)
+close.Position = UDim2.new(1, -35, 0, 5)
+close.Text = "X"
+close.BackgroundColor3 = Color3.fromRGB(255, 60, 60)
+close.TextColor3 = Color3.new(1, 1, 1)
+Instance.new("UICorner", close)
+close.MouseButton1Click:Connect(function()
+    gui:Destroy()
+end)
+
+-- Botão Minimizar
+local minimize = Instance.new("TextButton", main)
+minimize.Size = UDim2.new(0, 30, 0, 30)
+minimize.Position = UDim2.new(1, -70, 0, 5)
+minimize.Text = "-"
+minimize.BackgroundColor3 = Color3.fromRGB(60, 60, 255)
+minimize.TextColor3 = Color3.new(1, 1, 1)
+Instance.new("UICorner", minimize)
+
+local isMinimized = false
+minimize.MouseButton1Click:Connect(function()
+    isMinimized = not isMinimized
+    main.Size = isMinimized and UDim2.new(0, 500, 0, 40) or UDim2.new(0, 500, 0, 400)
+end)
+
+-- Área de Botões com Scroll
+local scroll = Instance.new("ScrollingFrame", main)
+scroll.Size = UDim2.new(1, -20, 1, -60)
+scroll.Position = UDim2.new(0, 10, 0, 50)
+scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+scroll.ScrollBarThickness = 6
+scroll.BackgroundTransparency = 1
+
+local layout = Instance.new("UIListLayout", scroll)
+layout.Padding = UDim.new(0, 10)
+layout.SortOrder = Enum.SortOrder.LayoutOrder
+
+layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+    scroll.CanvasSize = UDim2.new(0, 0, 0, layout.AbsoluteContentSize.Y)
+end)
+
+-- Função para criar botões
+local function criarBotao(nome, funcao)
+    local botao = Instance.new("TextButton", scroll)
+    botao.Size = UDim2.new(1, 0, 0, 50)
+    botao.Text = nome
+    botao.Font = Enum.Font.SourceSansBold
+    botao.TextSize = 20
+    botao.TextColor3 = Color3.new(1, 1, 1)
+    botao.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    Instance.new("UICorner", botao)
+
+    botao.MouseButton1Click:Connect(funcao)
+end
+
+-- Botões com funções
+criarBotao("Infinity", function()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()
+end)
+
+criarBotao("Aimbot", function()
+loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-universal-aimbot-pc-only-21173"))()
+end)# script
